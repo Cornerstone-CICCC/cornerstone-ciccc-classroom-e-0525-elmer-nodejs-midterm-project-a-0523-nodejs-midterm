@@ -1,0 +1,21 @@
+<%- include("../partials/header") %>
+
+<h2><%= todo.title %></h2>
+
+<!-- ✅ 설명 표시 -->
+<p><strong>Description:</strong></p>
+<p><%= todo.description %></p>
+
+<p>Created: <%= new Date(todo.createdAt).toLocaleString() %></p>
+<p>Updated: <%= new Date(todo.updatedAt).toLocaleString() %></p>
+
+<form action="/todos/<%= todo.id %>/toggle" method="post">
+  <button>
+    <%= todo.completed ? "Mark as Incomplete" : "Mark as Completed" %>
+  </button>
+</form>
+
+<a href="/todos/<%= todo.id %>/edit" class="btn">Edit</a>
+<a href="/todos">← Back</a>
+
+<%- include("../partials/footer") %>

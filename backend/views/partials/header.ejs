@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Todo App</title>
+
+  <!-- ✅ CSS 적용 -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <header>
+    <div class="logo">My Todo</div>
+
+    <nav class="nav-links">
+      <% if (session && session.userId) { %>
+        <!-- ✅ 로그인 상태 -->
+        <a href="/todos">Todos</a>
+        <a href="/logout">Logout</a>
+      <% } else { %>
+        <!-- ✅ 로그아웃 상태 -->
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main>

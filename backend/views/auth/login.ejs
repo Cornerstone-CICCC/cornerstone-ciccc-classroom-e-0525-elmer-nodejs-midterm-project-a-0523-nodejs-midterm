@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+
+<h2>Login</h2>
+
+<% if (typeof error !== "undefined") { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<form action="/login" method="post">
+  <input name="email" type="email" placeholder="Email" required />
+  <input name="password" type="password" placeholder="Password" required />
+  <button type="submit">Login</button>
+</form>
+
+<a href="/register">Go to register</a>
+
+<%- include('../partials/footer') %>

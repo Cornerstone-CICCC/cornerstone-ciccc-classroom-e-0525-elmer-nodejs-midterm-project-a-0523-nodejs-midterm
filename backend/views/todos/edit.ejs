@@ -1,0 +1,32 @@
+<%- include("../partials/header") %>
+
+<h1>Edit Todo</h1>
+
+<form action="/todos/<%= todo.id %>/edit" method="POST" class="form-container">
+
+  <!-- 제목 -->
+  <label for="title">Title</label>
+  <input
+    type="text"
+    id="title"
+    name="title"
+    value="<%= todo.title %>"
+    required
+  />
+
+  <!-- 설명 -->
+  <label for="description">Description</label>
+  <textarea
+    id="description"
+    name="description"
+    rows="4"
+    required
+  ><%= todo.description %></textarea>
+
+  <!-- 버튼 -->
+  <button type="submit" class="btn">Save</button>
+</form>
+
+<p><a href="/todos" class="back-link">Back</a></p>
+
+<%- include("../partials/footer") %>
