@@ -1,6 +1,6 @@
 <%- include("../partials/header") %>
 
-<h1>Edit Todo</h1>
+<h2>Edit Todo</h2>
 
 <form action="/todos/<%= todo.id %>/edit" method="POST" class="form-container">
 
@@ -23,10 +23,46 @@
     required
   ><%= todo.description %></textarea>
 
-  <!-- 버튼 -->
-  <button type="submit" class="btn">Save</button>
+
+  <!-- 🔵 Completed 체크박스 + 라벨 -->
+  <div class="complete-row" style="display:flex; align-items:center; gap:10px; margin-top:15px;">
+    <input
+      type="checkbox"
+      id="completed"
+      name="completed"
+      <%= todo.completed ? "checked" : "" %>
+      onchange="toggleLabel()"
+      style="width:18px; height:18px; cursor:pointer;"
+    />
+
+    <label id="completedLabel" for="completed" style="cursor:pointer; color:#506F96; font-weight:bold;">
+      <%= todo.completed ? "Mark as Incompleted" : "Mark as Completed" %>
+    </label>
+  </div>
+
+
+  <!-- Save 버튼 -->
+  <button type="submit" class="btn" style="margin-top:20px;">Save</button>
+
 </form>
 
-<p><a href="/todos" class="back-link">Back</a></p>
+<!-- Back 버튼 -->
+<div class="back-row">
+  <a href="/todos" class="back-btn">← Back</a>
+</div>
+
+<script>
+  // 체크박스 체크 여부에 따라 라벨 변경
+  function toggleLabel() {
+    const checkbox = document.getElementById("completed");
+    const label = document.getElementById("completedLabel");
+
+    if (checkbox.checked) {
+      label.textContent = "Mark as Incompleted";
+    } else {
+      label.textContent = "Mark as Completed";
+    }
+  }
+</script>
 
 <%- include("../partials/footer") %>

@@ -1,22 +1,23 @@
 <%- include("../partials/header") %>
 
-<h1>Your Todos</h1>
+<!-- 🔵 상단 제목 + Add 버튼 -->
+<div class="todos-header">
+  <h2>Your Todos</h2>
+  <a href="/todos/new" class="add-btn">+ Add</a>
+</div>
 
-<!-- ✅ 검색 -->
-<form action="/todos" method="get" class="search-bar">
-  <input
-    type="text"
-    name="q"
-    placeholder="Search..."
-    value="<%= q || '' %>"
+<!-- 🔵 검색 바 + 버튼 -->
+<form action="/todos" method="get" class="search-row">
+  <input 
+    type="text" 
+    name="q" 
+    placeholder="Search..." 
+    value="<%= q || '' %>" 
   />
-  <button>Search</button>
+  <button type="submit">Search</button>
 </form>
 
-<!-- ✅ 새 Todo 추가 -->
-<p><a href="/todos/new">+ Add New Todo</a></p>
-
-<!-- ✅ 목록 -->
+<!-- 🔵 할 일 목록 -->
 <ul class="todo-list">
   <% if (todos.length === 0) { %>
     <p>No results found.</p>
@@ -24,13 +25,45 @@
 
   <% todos.forEach(todo => { %>
     <li class="todo-item">
-      <a href="/todos/<%= todo.id %>">
-        <strong><%= todo.title %></strong>
-      </a>
 
-      <div class="actions">
-        <a href="/todos/<%= todo.id %>/edit">Edit</a>
-        <a href="/todos/<%= todo.id %>/delete" onclick="return confirm('Delete?')">Delete</a>
+      <div class="item-top">
+
+        <!-- 🔵 체크박스 (완료 상태 토글) -->
+        <form 
+          action="/todos/<%= todo.id %>/toggle" 
+          method="POST" 
+          class="check-form"
+          onclick="event.stopPropagation()"
+        >
+          <input 
+            type="checkbox" 
+            class="todo-check"
+            onchange="this.form.submit()"
+            <%= todo.completed ? 'checked' : '' %>
+          />
+        </form>
+
+        <!-- 🔵 제목 + 설명 -->
+        <div class="item-text <%= todo.completed ? 'done' : '' %>">
+          <a href="/todos/<%= todo.id %>" class="todo-link">
+            <strong><%= todo.title %></strong>
+          </a>
+
+          <% if (todo.description && todo.description.trim() !== '') { %>
+            <p class="desc"><%= todo.description %></p>
+          <% } %>
+        </div>
+
+        <!-- 🔵 Edit / Delete -->
+        <div class="actions">
+          <a href="/todos/<%= todo.id %>/edit">
+            <i class="fa-regular fa-pen-to-square"></i>
+          </a>
+          <a href="/todos/<%= todo.id %>/delete" onclick="return confirm('Delete?')">
+            <i class="fa-solid fa-trash"></i>
+          </a>
+        </div>
+
       </div>
     </li>
   <% }) %>

@@ -2,12 +2,20 @@
 
 <h2>Create Todo</h2>
 
-<form action="/todos/new" method="POST">
+<form action="/todos/new" method="post">
   <input type="text" name="title" placeholder="Title" required />
-  <textarea name="description" placeholder="Description"></textarea>
+
+  <textarea 
+    name="description" 
+    placeholder="Description"
+    rows="4"
+  ></textarea>
+
   <button type="submit">Create</button>
 </form>
 
-<a href="/todos">Back</a>
+<div class="back-row">
+  <a href="/todos" class="back-btn">← Back</a>
+</div>
 
 <%- include("../partials/footer") %>

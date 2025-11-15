@@ -54,13 +54,17 @@ export function showEditForm(req: Request, res: Response) {
   res.render("todos/edit", { todo });
 }
 
-// ✅ 수정 저장
+// ✅ 수정 저장 (completed 값까지 저장)
 export function updateTodo(req: Request, res: Response) {
   const todo = todos.find((t) => t.id === req.params.id);
   if (!todo) return res.send("Todo not found");
 
   todo.title = req.body.title;
   todo.description = req.body.description;
+
+  // 🔵 completed 체크박스 처리
+  todo.completed = req.body.completed ? true : false;
+
   todo.updatedAt = Date.now();
 
   res.redirect("/todos");
@@ -74,7 +78,7 @@ export function deleteTodo(req: Request, res: Response) {
   res.redirect("/todos");
 }
 
-// ✅ ✅ ✅ 상태 toggle (완료/미완료 전환)
+// ✅ 상태 toggle (상세페이지)
 export function toggleTodo(req: Request, res: Response) {
   const todo = todos.find((t) => t.id === req.params.id);
   if (!todo) return res.send("Todo not found");

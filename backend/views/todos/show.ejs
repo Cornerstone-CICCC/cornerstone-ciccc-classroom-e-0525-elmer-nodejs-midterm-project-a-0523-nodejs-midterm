@@ -1,21 +1,49 @@
 <%- include("../partials/header") %>
 
-<h2><%= todo.title %></h2>
+<!-- 🔵 상단 영역: 체크박스 + Title + Edit 아이콘 -->
+<div class="detail-header">
 
-<!-- ✅ 설명 표시 -->
-<p><strong>Description:</strong></p>
-<p><%= todo.description %></p>
+  <!-- 체크박스 (완료상태 toggle) -->
+  <form action="/todos/<%= todo.id %>/toggle" method="post" class="checkbox-form">
+    <input 
+      type="checkbox" 
+      onchange="this.form.submit()" 
+      <%= todo.completed ? 'checked' : '' %>
+    />
+  </form>
 
-<p>Created: <%= new Date(todo.createdAt).toLocaleString() %></p>
-<p>Updated: <%= new Date(todo.updatedAt).toLocaleString() %></p>
+  <!-- 제목 영역 -->
+  <div class="detail-title">
+    <!-- <label class="title-label">Title</label> -->
+    <h2><%= todo.title %></h2>
+  </div>
 
-<form action="/todos/<%= todo.id %>/toggle" method="post">
-  <button>
-    <%= todo.completed ? "Mark as Incomplete" : "Mark as Completed" %>
-  </button>
-</form>
+  <!-- Edit 버튼 -->
+  <a href="/todos/<%= todo.id %>/edit" class="edit-icon">
+    <i class="fa-regular fa-pen-to-square"></i>
+  </a>
 
-<a href="/todos/<%= todo.id %>/edit" class="btn">Edit</a>
-<a href="/todos">← Back</a>
+</div>
+
+<!-- 구분선 -->
+<hr class="divider" />
+
+<!-- 설명 -->
+<div class="detail-description">
+  <label class="title-label">Description</label>
+  <p><%= todo.description %></p>
+</div>
+
+<!-- 🔵 created / updated 정보 -->
+<div class="date-row">
+  <span>Created: <%= new Date(todo.createdAt).toLocaleString("en-US") %></span>
+  <span>/</span>
+  <span>Updated: <%= new Date(todo.updatedAt).toLocaleString("en-US") %></span>
+</div>
+
+<!-- Back 버튼 -->
+<div class="back-row">
+  <a href="/todos" class="back-btn">← Back</a>
+</div>
 
 <%- include("../partials/footer") %>

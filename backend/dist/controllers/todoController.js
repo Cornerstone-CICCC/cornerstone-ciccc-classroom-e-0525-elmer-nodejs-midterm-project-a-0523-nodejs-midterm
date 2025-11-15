@@ -50,13 +50,15 @@ function showEditForm(req, res) {
         return res.send("Todo not found");
     res.render("todos/edit", { todo });
 }
-// ✅ 수정 저장
+// ✅ 수정 저장 (completed 값까지 저장)
 function updateTodo(req, res) {
     const todo = todoModel_1.todos.find((t) => t.id === req.params.id);
     if (!todo)
         return res.send("Todo not found");
     todo.title = req.body.title;
     todo.description = req.body.description;
+    // 🔵 completed 체크박스 처리
+    todo.completed = req.body.completed ? true : false;
     todo.updatedAt = Date.now();
     res.redirect("/todos");
 }
@@ -67,7 +69,7 @@ function deleteTodo(req, res) {
         todoModel_1.todos.splice(idx, 1);
     res.redirect("/todos");
 }
-// ✅ ✅ ✅ 상태 toggle (완료/미완료 전환)
+// ✅ 상태 toggle (상세페이지)
 function toggleTodo(req, res) {
     const todo = todoModel_1.todos.find((t) => t.id === req.params.id);
     if (!todo)
